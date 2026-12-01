@@ -3,60 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Siemens UK Commute Planner — Styczeń 2027 (Bydgoszcz → Ashby & York)</title>
+  <title>Wyjazdy UK — Styczeń 2027 (Siemens Ashby & York)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-canvas: #F8FAFC;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --bg-elevated: #FFFFFF;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --border-color: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --accent-petrol: #009999;
-      --accent-petrol-dark: #007777;
-      --accent-petrol-subtle: #E6F5F5;
-      --status-green: #059669;
-      --status-green-bg: #ECFDF5;
-      --status-amber: #D97706;
-      --status-amber-bg: #FFFBEB;
-      --status-blue: #2563EB;
-      --status-blue-bg: #EFF6FF;
-      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4F5F7;
+      --text: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --accent: #008787;
+      --accent-soft: #E6F4F4;
+      --accent-border: #99D1D1;
       --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     [data-theme="dark"] {
-      --bg-canvas: #090D16;
-      --bg-surface: #111827;
-      --bg-subtle: #1E293B;
-      --bg-elevated: #1E293B;
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --border-color: #1E293B;
-      --border-strong: #334155;
-      --accent-petrol: #00B8B8;
-      --accent-petrol-dark: #009999;
-      --accent-petrol-subtle: rgba(0, 184, 184, 0.12);
-      --status-green: #34D399;
-      --status-green-bg: rgba(5, 150, 105, 0.15);
-      --status-amber: #FBBF24;
-      --status-amber-bg: rgba(217, 119, 6, 0.15);
-      --status-blue: #60A5FA;
-      --status-blue-bg: rgba(37, 99, 235, 0.15);
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+      --bg: #0B0D12;
+      --surface: #13161F;
+      --surface-subtle: #1B202C;
+      --text: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --border: #232836;
+      --border-strong: #343C4F;
+      --accent: #00B5B5;
+      --accent-soft: rgba(0, 181, 181, 0.12);
+      --accent-border: rgba(0, 181, 181, 0.35);
     }
 
     * {
@@ -67,1121 +48,934 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
 
-    /* Top Bar */
-    .topbar {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 0.85rem 1.5rem;
-    }
-
-    .topbar-inner {
-      max-width: 1280px;
+    .wrap {
+      max-width: 820px;
       margin: 0 auto;
+    }
+
+    /* Header */
+    header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 1rem;
+      margin-bottom: 2rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .brand-mark {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      background: var(--accent-petrol);
-      padding: 0.35rem 0.65rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .brand-title {
+    h1 {
+      font-size: 1.5rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
     }
 
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
     }
 
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn-toggle {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.5rem 0.85rem;
       min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.85rem;
       font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      transition: all 0.15s ease;
-    }
-
-    .btn-toggle:hover {
-      border-color: var(--accent-petrol);
-      color: var(--accent-petrol);
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-
-    /* Executive Summary Bar */
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .summary-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.25rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .summary-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-
-    .summary-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-    }
-
-    .summary-meta {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .filter-group-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-right: 0.35rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .chip {
-      background: var(--bg-subtle);
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      padding: 0.5rem 0.9rem;
-      min-height: 44px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
       gap: 0.4rem;
+      flex-shrink: 0;
+      transition: border-color 0.15s, color 0.15s;
     }
 
-    .chip:hover {
-      color: var(--text-primary);
+    .theme-btn:hover {
       border-color: var(--border-strong);
+      color: var(--text);
     }
 
-    .chip.active {
-      background: var(--accent-petrol-subtle);
-      color: var(--accent-petrol);
-      border-color: var(--accent-petrol);
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Context Note */
+    .context-line {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .context-line strong {
+      color: var(--text);
       font-weight: 600;
     }
 
-    /* Section Headers */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .section-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    /* Scenarios Grid */
-    .scenarios-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .scenario-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem;
-      box-shadow: var(--shadow-sm);
+    /* Option Cards (Vertical, Calm, Scannable) */
+    .options-list {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      position: relative;
+      gap: 1rem;
     }
 
-    .scenario-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
+    .option-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      transition: border-color 0.15s;
     }
 
-    .scenario-card.featured {
-      border: 2px solid var(--accent-petrol);
+    .option-card.recommended {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
     }
 
-    .card-top {
+    .option-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .badge {
+    .rec-pill {
+      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
       padding: 0.2rem 0.55rem;
       border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
     }
 
-    .badge-petrol {
-      background: var(--accent-petrol-subtle);
-      color: var(--accent-petrol);
+    .option-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
-    .badge-green {
-      background: var(--status-green-bg);
-      color: var(--status-green);
+    .option-meta {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
     }
 
-    .badge-amber {
-      background: var(--status-amber-bg);
-      color: var(--status-amber);
-    }
-
-    .badge-blue {
-      background: var(--status-blue-bg);
-      color: var(--status-blue);
-    }
-
-    .price-tag {
+    .option-price {
       text-align: right;
       flex-shrink: 0;
     }
 
-    .price-amount {
+    .price-num {
       font-family: var(--font-mono);
       font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-weight: 600;
+      color: var(--text);
     }
 
-    .price-label {
-      font-size: 0.7rem;
-      color: var(--text-muted);
+    .price-unit {
       display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
-    .scenario-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      color: var(--text-primary);
-    }
-
-    .scenario-desc {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.1rem;
-    }
-
-    /* Flight legs block */
-    .legs-box {
-      background: var(--bg-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.9rem;
-      margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
+    /* Clean 3-step Journey Strip */
+    .journey {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 0.75rem;
-    }
-
-    .leg-row {
-      display: grid;
-      grid-template-columns: 76px 1fr auto;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.83rem;
-    }
-
-    .leg-day {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      padding: 0.2rem 0.45rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    .leg-route {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .leg-time {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent-petrol);
-      font-weight: 600;
-    }
-
-    .leg-office {
-      border-left: 2px dashed var(--accent-petrol);
-      margin-left: 36px;
-      padding-left: 0.85rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      py: 0.15rem;
-    }
-
-    /* Visual Week Timeline (Pills M T W T F S S) */
-    .week-timeline {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
       margin-bottom: 1rem;
     }
 
-    .day-cell {
-      text-align: center;
-      padding: 0.35rem 0.15rem;
-      border-radius: 4px;
-      background: var(--bg-subtle);
-      font-family: var(--font-mono);
+    .step-label {
       font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
-      border: 1px solid transparent;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
     }
 
-    .day-cell span {
-      display: block;
-      font-size: 0.62rem;
-      margin-top: 2px;
-      font-family: var(--font-sans);
+    .step-main {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    .day-cell.work-uk {
-      background: var(--status-green-bg);
-      color: var(--status-green);
-      border-color: var(--status-green);
+    .step-main.office-highlight {
+      color: var(--accent);
+    }
+
+    .step-sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.1rem;
+    }
+
+    /* Minimal Week Bar */
+    .week-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .week-strip {
+      display: flex;
+      gap: 4px;
+    }
+
+    .day {
+      width: 34px;
+      height: 28px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .day.flight {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       font-weight: 600;
     }
 
-    .day-cell.flight-day {
-      background: var(--accent-petrol-subtle);
-      color: var(--accent-petrol);
-      border-color: var(--accent-petrol);
+    .day.office {
+      background: var(--accent);
+      color: #FFFFFF;
       font-weight: 600;
     }
 
-    .card-footer {
+    .legend {
+      display: flex;
+      gap: 0.9rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Collapsible Details */
+    details {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-color);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      min-height: 32px;
+      user-select: none;
     }
 
-    .dates-list {
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary:hover {
+      color: var(--text);
+    }
+
+    .dates-inline {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-primary);
-      background: var(--bg-subtle);
-      padding: 0.25rem 0.55rem;
-      border-radius: 4px;
+      font-size: 0.78rem;
+      color: var(--text);
     }
 
-    /* Two Column Bottom Layout: Matrix + Ground Transfer */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
+    .details-body {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
-    @media (max-width: 980px) {
-      .bottom-grid {
-        grid-template-columns: 1fr;
-      }
-      .scenarios-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .table-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
+    /* Reference Panel (Schedule + Transfers) */
+    .ref-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
     }
 
-    .table-scroll {
+    .ref-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ref-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .ref-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
       overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
       font-size: 0.84rem;
     }
 
     th {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
+      text-align: left;
+      font-size: 0.72rem;
       font-weight: 600;
-      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--border-color);
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 0.65rem 1.25rem;
+      border-bottom: 1px solid var(--border);
     }
 
     td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--border-color);
-      color: var(--text-primary);
+      padding: 0.7rem 1.25rem;
+      border-bottom: 1px solid var(--border);
     }
 
     tr:last-child td {
       border-bottom: none;
     }
 
-    tr:hover td {
-      background: var(--bg-subtle);
-    }
-
-    .office-box {
-      padding: 1.25rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .office-box:last-child {
-      border-bottom: none;
-    }
-
-    .office-name {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .office-addr {
+    .mono {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+    }
+
+    .transfers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .transfer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .transfer-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .transfer-addr {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
 
-    .transfer-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-    }
-
-    .transfer-list li {
+    .transfer-row {
       display: flex;
       justify-content: space-between;
-      padding: 0.35rem 0.6rem;
-      background: var(--bg-subtle);
-      border-radius: 4px;
+      padding: 0.45rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
     }
 
-    .hidden {
-      display: none !important;
+    .transfer-row:first-of-type {
+      border-top: none;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1.25rem 1rem 3rem;
+      }
+      .journey {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+      .transfers-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+      .option-card {
+        padding: 1.15rem;
+      }
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-mark">SIEMENS UK</span>
-        <div>
-          <div class="brand-title">Optymalizator Lotów: Bydgoszcz → Ashby & York</div>
-          <div class="brand-sub">Harmonogram Styczeń 2027 · Cel: 1–2 dni w biurze (09:00–17:00) · Priorytet: Weekend</div>
-        </div>
-      </div>
-      <div class="topbar-controls">
-        <button class="btn-toggle" id="themeBtn" type="button" aria-label="Przełącz motyw">
-          <span id="themeIcon">◐</span> <span id="themeLabel">Tryb ciemny</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- Key Findings Strip -->
-    <section class="summary-strip" aria-label="Kluczowe wnioski">
-      <div class="summary-card">
-        <div class="summary-label">Najlepsze biuro pod Bydgoszcz</div>
-        <div class="summary-value">Ashby-de-la-Zouch <span class="badge badge-petrol">LE65 1JD</span></div>
-        <div class="summary-meta">35 min autem (45 km M42) prosto z lotniska Birmingham (BHX)</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Złoty układ: 1 dzień (Piątek 9–17)</div>
-        <div class="summary-value mono">Czw BZG → Ndz BHX</div>
-        <div class="summary-meta">Wylot czw po południu, praca pt 9–17, powrót w niedzielę o 10:00 w BZG</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Złoty układ: 2.5 dnia z BZG</div>
-        <div class="summary-value mono">Ndz 03.01 → Śr 06.01</div>
-        <div class="summary-meta">Wylot w niedzielę 10:25 z BZG, Pon+Wt 9–17 w Ashby, powrót śr 13:40</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Najlepsza opcja dla biura York</div>
-        <div class="summary-value mono">GDN ↔ LBA (Leeds)</div>
-        <div class="summary-meta">Wylot w niedzielę 08:00 (w Yorku o 10:30), 2 dni w biurze, powrót w środę</div>
-      </div>
-    </section>
-
-    <!-- Interactive Filter Bar -->
-    <section class="filter-bar" aria-label="Filtry połączeń">
-      <div class="filter-group" role="group" aria-label="Wybór biura">
-        <span class="filter-group-label">Biuro:</span>
-        <button class="chip active" data-filter-office="all" type="button">Wszystkie (6)</button>
-        <button class="chip" data-filter-office="ashby" type="button">Ashby-de-la-Zouch</button>
-        <button class="chip" data-filter-office="york" type="button">York</button>
-      </div>
-      <div class="filter-group" role="group" aria-label="Lotnisko wylotu w PL">
-        <span class="filter-group-label">Wylot z PL:</span>
-        <button class="chip active" data-filter-origin="all" type="button">Wszystkie</button>
-        <button class="chip" data-filter-origin="bzg" type="button">Tylko Bydgoszcz (BZG)</button>
-        <button class="chip" data-filter-origin="alt" type="button">+ Gdańsk / Poznań / Modlin</button>
-      </div>
-    </section>
-
-    <!-- Scenarios Grid -->
-    <div class="section-header">
+  <div class="wrap">
+    <header>
       <div>
-        <h2 class="section-title">Zoptymalizowane warianty podróży (Styczeń 2027)</h2>
-        <p class="section-subtitle">Posortowane według minimalizacji czasu poza domem i wykorzystania lotów weekendowych</p>
+        <h1>Wyjazdy UK · Styczeń 2027</h1>
+        <p class="subtitle">Bydgoszcz → Siemens Ashby / York · 1–2 dni w biurze (9:00–17:00), loty w weekend</p>
       </div>
-    </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Przełącz motyw">
+        <span id="themeLabel">Ciemny</span>
+      </button>
+    </header>
 
-    <section class="scenarios-grid" id="scenariosContainer">
+    <nav class="tabs" role="tablist" aria-label="Wybór widoku">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="ashby" type="button">
+        Ashby-de-la-Zouch
+        <span class="tab-sub">Bezpośrednio z Bydgoszczy</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="york" type="button">
+        York
+        <span class="tab-sub">Przez Gdańsk (Leeds LBA)</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="schedule" type="button">
+        Rozkład i dojazd
+        <span class="tab-sub">Tabela lotów · Transfery</span>
+      </button>
+    </nav>
 
-      <!-- Card 1 -->
-      <article class="scenario-card featured" data-office="ashby" data-origin="bzg">
-        <div>
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-petrol">★ Top Wybór BZG</span>
-              <span class="badge badge-green">Ashby · 1 dzień (9–17)</span>
-              <span class="badge badge-blue">Weekendowy powrót</span>
-            </div>
-            <div class="price-tag">
-              <span class="price-amount">~147 PLN</span>
-              <span class="price-label">w obie strony</span>
-            </div>
-          </div>
-          <h3 class="scenario-title">1. Piątek 9–17 w Ashby + powrót z BHX w niedzielę rano</h3>
-          <p class="scenario-desc">Zero dojazdów po Polsce. Lecisz w czwartek z Bydgoszczy (LTN/STN), cały piątek 9:00–17:00 pracujesz w Ashby, sobota wolna, a w niedzielę o 10:00 rano jesteś już z powrotem w Bydgoszczy.</p>
-
-          <div class="week-timeline" title="Rozkład tygodnia">
-            <div class="day-cell">PON<span>PL</span></div>
-            <div class="day-cell">WT<span>PL</span></div>
-            <div class="day-cell">ŚR<span>PL</span></div>
-            <div class="day-cell flight-day">CZW<span>Lot ✈</span></div>
-            <div class="day-cell work-uk">PT<span>9–17 UK</span></div>
-            <div class="day-cell">SOB<span>UK</span></div>
-            <div class="day-cell flight-day">NDZ<span>10:00 PL</span></div>
-          </div>
-
-          <div class="legs-box">
-            <div class="leg-row">
-              <span class="leg-day">CZW</span>
-              <span class="leg-route">BZG → STN (lub LTN)</span>
-              <span class="leg-time">14:40 → 15:50</span>
-            </div>
-            <div class="leg-office">Piątek 09:00–17:00 w biurze Siemens Ashby Park (+ sobota w UK)</div>
-            <div class="leg-row">
-              <span class="leg-day">NDZ</span>
-              <span class="leg-route">BHX → BZG (Bezpośredni)</span>
-              <span class="leg-time">06:45 → 10:00</span>
-            </div>
-          </div>
+    <!-- PANEL 1: ASHBY -->
+    <section class="panel active" id="panel-ashby" role="tabpanel">
+      <div class="context-line">
+        <span>Biuro <strong>Ashby Park (LE65 1JD)</strong> · 35 min autem z Birmingham (BHX)</span>
+        <div class="legend">
+          <span><i class="legend-dot" style="background: var(--accent);"></i>Biuro 9–17</span>
+          <span><i class="legend-dot" style="border: 1px solid var(--border-strong); background: var(--surface);"></i>Lot</span>
         </div>
-        <div class="card-footer">
-          <span>Dostępne terminy w styczniu:</span>
-          <span class="dates-list">14–17.01 · 21–24.01 · 28–31.01</span>
-        </div>
-      </article>
+      </div>
 
-      <!-- Card 2 -->
-      <article class="scenario-card featured" data-office="ashby" data-origin="bzg">
-        <div>
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-petrol">★ 100% BZG ↔ BHX</span>
-              <span class="badge badge-green">Ashby · 2.5 dnia</span>
-              <span class="badge badge-blue">Wylot w Niedzielę</span>
+      <div class="options-list">
+        <!-- Ashby 1 -->
+        <article class="option-card recommended">
+          <div class="option-head">
+            <div>
+              <span class="rec-pill">Najlepszy wybór · 1 dzień w biurze</span>
+              <h2 class="option-title">Czwartek → Niedziela rano (100% z Bydgoszczy)</h2>
+              <p class="option-meta">Piątek 9–17 w biurze, w niedzielę o 10:00 jesteś już w domu</p>
             </div>
-            <div class="price-tag">
-              <span class="price-amount">~245 PLN</span>
-              <span class="price-label">lub 827 PLN (03.01)</span>
+            <div class="option-price">
+              <span class="price-num">~147 PLN</span>
+              <span class="price-unit">w obie strony</span>
             </div>
           </div>
-          <h3 class="scenario-title">2. Niedziela rano z BZG → 2 dni w Ashby (Pon–Wt 9–17)</h3>
-          <p class="scenario-desc">Wylot w niedzielę o 10:25 prosto z Bydgoszczy do Birmingham. Poniedziałek i wtorek pełne dni 9:00–17:00 w biurze Ashby. Powrót w środę bezpośrednio do BZG (6.01) lub w czwartek przez STN.</p>
 
-          <div class="week-timeline">
-            <div class="day-cell flight-day">NDZ<span>Lot ✈</span></div>
-            <div class="day-cell work-uk">PON<span>9–17 UK</span></div>
-            <div class="day-cell work-uk">WT<span>9–17 UK</span></div>
-            <div class="day-cell flight-day">ŚR/CZW<span>Powrót ✈</span></div>
-            <div class="day-cell">PT<span>PL</span></div>
-            <div class="day-cell">SOB<span>PL</span></div>
-            <div class="day-cell">NDZ<span>PL</span></div>
+          <div class="journey">
+            <div>
+              <div class="step-label">Wylot · Czwartek</div>
+              <div class="step-main">BZG → STN</div>
+              <div class="step-sub">14:40 – 15:50 (lub LTN 21:45)</div>
+            </div>
+            <div>
+              <div class="step-label">W biurze</div>
+              <div class="step-main office-highlight">Piątek 09:00–17:00</div>
+              <div class="step-sub">Ashby Park (+ wolna sobota)</div>
+            </div>
+            <div>
+              <div class="step-label">Powrót · Niedziela</div>
+              <div class="step-main">BHX → BZG</div>
+              <div class="step-sub">06:45 – 10:00 (35 min z Ashby)</div>
+            </div>
           </div>
 
-          <div class="legs-box">
-            <div class="leg-row">
-              <span class="leg-day">NDZ</span>
-              <span class="leg-route">BZG → BHX (Ryanair)</span>
-              <span class="leg-time">10:25 → 11:50</span>
+          <div class="week-row">
+            <div class="week-strip" aria-label="Dni tygodnia">
+              <span class="day">Pn</span>
+              <span class="day">Wt</span>
+              <span class="day">Śr</span>
+              <span class="day flight">Cz</span>
+              <span class="day office">Pt</span>
+              <span class="day">So</span>
+              <span class="day flight">Nd</span>
             </div>
-            <div class="leg-office">Poniedziałek 09:00–17:00 + Wtorek 09:00–17:00 w Ashby Park</div>
-            <div class="leg-row">
-              <span class="leg-day">ŚR / CZW</span>
-              <span class="leg-route">BHX → BZG (6.01) / STN → BZG</span>
-              <span class="leg-time">13:40 → 16:55</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Dostępne terminy:</span>
-          <span class="dates-list">03–06.01 (BHX) · 10–14.01 · 17–21.01 · 24–28.01</span>
-        </div>
-      </article>
-
-      <!-- Card 3 -->
-      <article class="scenario-card" data-office="ashby" data-origin="bzg">
-        <div>
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-green">Ashby lub York · 1 dzień</span>
-              <span class="badge badge-blue">Powrót w Sobotę</span>
-            </div>
-            <div class="price-tag">
-              <span class="price-amount">~160 PLN</span>
-              <span class="price-label">w obie strony</span>
-            </div>
-          </div>
-          <h3 class="scenario-title">3. Czwartek–Sobota z Bydgoszczy (Wolna niedziela w domu)</h3>
-          <p class="scenario-desc">Dla zachowania całej niedzieli w Bydgoszczy. Wylot w czwartek po południu na Stansted, cały piątek (9:00–17:00) w biurze, powrót w sobotę wieczorem na lotnisko w Bydgoszczy.</p>
-
-          <div class="week-timeline">
-            <div class="day-cell">PON<span>PL</span></div>
-            <div class="day-cell">WT<span>PL</span></div>
-            <div class="day-cell">ŚR<span>PL</span></div>
-            <div class="day-cell flight-day">CZW<span>Lot ✈</span></div>
-            <div class="day-cell work-uk">PT<span>9–17 UK</span></div>
-            <div class="day-cell flight-day">SOB<span>Powrót ✈</span></div>
-            <div class="day-cell">NDZ<span>Dom PL</span></div>
+            <span class="dates-inline">Terminy: 14–17.01 · 21–24.01 · 28–31.01</span>
           </div>
 
-          <div class="legs-box">
-            <div class="leg-row">
-              <span class="leg-day">CZW</span>
-              <span class="leg-route">BZG → STN (Ryanair)</span>
-              <span class="leg-time">14:40 → 15:50</span>
+          <details>
+            <summary>
+              <span>Szczegóły logistyczne</span>
+              <span>Rozwiń ▾</span>
+            </summary>
+            <div class="details-body">
+              Zero dojazdów po Polsce. W czwartek lądujesz na Stansted (15:50) lub Luton (23:00) i dojeżdżasz do hotelu pod Ashby (ok. 1h 35m z LTN). Cały piątek pracujesz na miejscu, a w niedzielę lecisz z bliskiego Birmingham (BHX) prosto do Bydgoszczy — o 10:00 jesteś na miejscu.
             </div>
-            <div class="leg-office">Piątek 09:00–17:00 w biurze (Ashby lub York pociągiem z Kings Cross)</div>
-            <div class="leg-row">
-              <span class="leg-day">SOB</span>
-              <span class="leg-route">STN → BZG (Ryanair)</span>
-              <span class="leg-time">19:25 → 22:30</span>
+          </details>
+        </article>
+
+        <!-- Ashby 2 -->
+        <article class="option-card">
+          <div class="option-head">
+            <div>
+              <h2 class="option-title">Niedziela → Środa / Czwartek (2 pełne dni w biurze)</h2>
+              <p class="option-meta">Wylot w weekend prosto do Birmingham, praca Pon–Wt 9–17</p>
+            </div>
+            <div class="option-price">
+              <span class="price-num">~245 PLN</span>
+              <span class="price-unit">w obie strony</span>
             </div>
           </div>
-        </div>
-        <div class="card-footer">
-          <span>Dostępne terminy:</span>
-          <span class="dates-list">07–09.01 · 14–16.01 · 21–23.01 · 28–30.01</span>
-        </div>
-      </article>
 
-      <!-- Card 4: York via GDN-LBA -->
-      <article class="scenario-card featured" data-office="york" data-origin="alt">
-        <div>
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-petrol">★ Top Wybór YORK</span>
-              <span class="badge badge-amber">York · 2 dni (9–17)</span>
-              <span class="badge badge-blue">Wylot w Niedzielę</span>
+          <div class="journey">
+            <div>
+              <div class="step-label">Wylot · Niedziela</div>
+              <div class="step-main">BZG → BHX</div>
+              <div class="step-sub">10:25 – 11:50</div>
             </div>
-            <div class="price-tag">
-              <span class="price-amount">~198 PLN</span>
-              <span class="price-label">w obie strony</span>
+            <div>
+              <div class="step-label">W biurze</div>
+              <div class="step-main office-highlight">Pon + Wt 09:00–17:00</div>
+              <div class="step-sub">Ashby Park (2 pełne dni)</div>
+            </div>
+            <div>
+              <div class="step-label">Powrót · Śr / Czw</div>
+              <div class="step-main">BHX → BZG / STN → BZG</div>
+              <div class="step-sub">Śr 06.01 (13:40) lub Czw (11:10)</div>
             </div>
           </div>
-          <h3 class="scenario-title">4. Biuro York: Niedziela rano z Gdańska → Środa (Leeds LBA)</h3>
-          <p class="scenario-desc">Lotnisko Leeds Bradford (LBA) leży tylko 45 min od biura Siemens w Yorku. Wylot w niedzielę rano z Gdańska (1h 40m autostradą A1 z Bydgoszczy), pełny poniedziałek i wtorek 9–17 w Yorku.</p>
 
-          <div class="week-timeline">
-            <div class="day-cell flight-day">NDZ<span>Lot ✈</span></div>
-            <div class="day-cell work-uk">PON<span>9–17 York</span></div>
-            <div class="day-cell work-uk">WT<span>9–17 York</span></div>
-            <div class="day-cell flight-day">ŚR<span>Powrót ✈</span></div>
-            <div class="day-cell">CZW<span>PL</span></div>
-            <div class="day-cell">PT<span>PL</span></div>
-            <div class="day-cell">SOB<span>PL</span></div>
+          <div class="week-row">
+            <div class="week-strip">
+              <span class="day flight">Nd</span>
+              <span class="day office">Pn</span>
+              <span class="day office">Wt</span>
+              <span class="day flight">Śr</span>
+              <span class="day">Cz</span>
+              <span class="day">Pt</span>
+              <span class="day">So</span>
+            </div>
+            <span class="dates-inline">03–06.01 (BHX) · 10–14.01 · 17–21.01 · 24–28.01</span>
           </div>
 
-          <div class="legs-box">
-            <div class="leg-row">
-              <span class="leg-day">NDZ</span>
-              <span class="leg-route">GDN → LBA (Ryanair)</span>
-              <span class="leg-time">08:00 → 09:25</span>
+          <details>
+            <summary>
+              <span>Szczegóły logistyczne</span>
+              <span>Rozwiń ▾</span>
+            </summary>
+            <div class="details-body">
+              Najwygodniejszy lot w tamtą stronę (niedziela 10:25 BZG → BHX, o 13:00 jesteś w Ashby). Pierwszy tydzień (3–6.01) ma bezpośredni powrót z BHX w środę o 13:40 (droższy okres noworoczny: ~827 PLN). W pozostałe tygodnie stycznia powrót do Bydgoszczy jest w czwartek ze Stansted (11:10) lub Luton (18:10).
             </div>
-            <div class="leg-office">Poniedziałek 09:00–17:00 + Wtorek 09:00–17:00 w Siemens York</div>
-            <div class="leg-row">
-              <span class="leg-day">ŚR</span>
-              <span class="leg-route">LBA → GDN (Ryanair)</span>
-              <span class="leg-time">14:25 → 17:40</span>
+          </details>
+        </article>
+
+        <!-- Ashby 3 -->
+        <article class="option-card">
+          <div class="option-head">
+            <div>
+              <h2 class="option-title">Czwartek → Sobota wieczór (Wolna niedziela w domu)</h2>
+              <p class="option-meta">1 dzień w biurze (piątek), cała niedziela w Bydgoszczy</p>
+            </div>
+            <div class="option-price">
+              <span class="price-num">~160 PLN</span>
+              <span class="price-unit">w obie strony</span>
             </div>
           </div>
-        </div>
-        <div class="card-footer">
-          <span>Dostępne terminy:</span>
-          <span class="dates-list">10–13.01 · 17–20.01 · 24–27.01</span>
-        </div>
-      </article>
 
-      <!-- Card 5: York 1 day Friday-Sunday via GDN-LBA -->
-      <article class="scenario-card" data-office="york" data-origin="alt">
-        <div>
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-amber">York · 1 dzień (Piątek)</span>
-              <span class="badge badge-blue">Piątek Rano → Niedziela</span>
+          <div class="journey">
+            <div>
+              <div class="step-label">Wylot · Czwartek</div>
+              <div class="step-main">BZG → STN</div>
+              <div class="step-sub">14:40 – 15:50</div>
             </div>
-            <div class="price-tag">
-              <span class="price-amount">~233 PLN</span>
-              <span class="price-label">w obie strony</span>
+            <div>
+              <div class="step-label">W biurze</div>
+              <div class="step-main office-highlight">Piątek 09:00–17:00</div>
+              <div class="step-sub">Ashby (lub York pociągiem)</div>
+            </div>
+            <div>
+              <div class="step-label">Powrót · Sobota</div>
+              <div class="step-main">STN → BZG</div>
+              <div class="step-sub">19:25 – 22:30</div>
             </div>
           </div>
-          <h3 class="scenario-title">5. Biuro York: Wylot w piątek o świcie → powrót w niedzielę</h3>
-          <p class="scenario-desc">Lądujesz w Leeds o 08:50 czasu UK — o 09:45 jesteś już przy biurku w Yorku na pełny piątkowy dzień pracy. Sobota na odpoczynek w Yorku, a w niedzielę o 13:05 lądujesz z powrotem w Gdańsku.</p>
 
-          <div class="week-timeline">
-            <div class="day-cell">PON<span>PL</span></div>
-            <div class="day-cell">WT<span>PL</span></div>
-            <div class="day-cell">ŚR<span>PL</span></div>
-            <div class="day-cell">CZW<span>PL</span></div>
-            <div class="day-cell work-uk">PT<span>Lot+Biuro</span></div>
-            <div class="day-cell">SOB<span>York</span></div>
-            <div class="day-cell flight-day">NDZ<span>Powrót ✈</span></div>
+          <div class="week-row">
+            <div class="week-strip">
+              <span class="day">Pn</span>
+              <span class="day">Wt</span>
+              <span class="day">Śr</span>
+              <span class="day flight">Cz</span>
+              <span class="day office">Pt</span>
+              <span class="day flight">So</span>
+              <span class="day">Nd</span>
+            </div>
+            <span class="dates-inline">Terminy: 07–09.01 · 14–16.01 · 21–23.01 · 28–30.01</span>
           </div>
 
-          <div class="legs-box">
-            <div class="leg-row">
-              <span class="leg-day">PT</span>
-              <span class="leg-route">GDN → LBA (Ryanair)</span>
-              <span class="leg-time">07:25 → 08:50</span>
+          <details>
+            <summary>
+              <span>Szczegóły logistyczne</span>
+              <span>Rozwiń ▾</span>
+            </summary>
+            <div class="details-body">
+              Najkrótszy wariant z Bydgoszczy (tylko 2 noce w hotelu). Wymaga dojazdu ze Stansted (ok. 2h autem do Ashby), ale pozwala wrócić w sobotę wieczorem i mieć całą niedzielę dla siebie w Polsce.
             </div>
-            <div class="leg-office">Piątek ~09:45–17:30 w biurze Siemens York (Gateway 2 / Saxby House)</div>
-            <div class="leg-row">
-              <span class="leg-day">NDZ</span>
-              <span class="leg-route">LBA → GDN (Ryanair)</span>
-              <span class="leg-time">09:50 → 13:05</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Dostępne terminy:</span>
-          <span class="dates-list">08–10.01 · 15–17.01 · 22–24.01 · 29–31.01</span>
-        </div>
-      </article>
-
-      <!-- Card 6: Hybrid BZG -> BHX + LBA -> GDN -->
-      <article class="scenario-card" data-office="york" data-origin="alt">
-        <div>
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-green">Ashby + York (2 biura)</span>
-              <span class="badge badge-blue">Niedziela → Środa</span>
-            </div>
-            <div class="price-tag">
-              <span class="price-amount">~158 PLN</span>
-              <span class="price-label">suma 2 odcinków</span>
-            </div>
-          </div>
-          <h3 class="scenario-title">6. Tour 2-dniowy: Poniedziałek w Ashby + Wtorek w Yorku</h3>
-          <p class="scenario-desc">Wylatujesz w niedzielę prosto z Bydgoszczy do Birmingham. Poniedziałek 9–17 spędzasz w Ashby, wieczorem jedziesz pociągiem CrossCountry z Derby/Tamworth do Yorku (1h 50m), wtorek 9–17 w Yorku.</p>
-
-          <div class="week-timeline">
-            <div class="day-cell flight-day">NDZ<span>BZG ✈</span></div>
-            <div class="day-cell work-uk">PON<span>Ashby</span></div>
-            <div class="day-cell work-uk">WT<span>York</span></div>
-            <div class="day-cell flight-day">ŚR<span>LBA ✈</span></div>
-            <div class="day-cell">CZW<span>PL</span></div>
-            <div class="day-cell">PT<span>PL</span></div>
-            <div class="day-cell">SOB<span>PL</span></div>
-          </div>
-
-          <div class="legs-box">
-            <div class="leg-row">
-              <span class="leg-day">NDZ</span>
-              <span class="leg-route">BZG → BHX (z Bydgoszczy)</span>
-              <span class="leg-time">10:25 → 11:50</span>
-            </div>
-            <div class="leg-office">Pon 9–17 Ashby → pociąg wieczorem → Wt 9–17 York</div>
-            <div class="leg-row">
-              <span class="leg-day">ŚR</span>
-              <span class="leg-route">LBA → GDN (lub MAN → GDN)</span>
-              <span class="leg-time">14:25 → 17:40</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Dostępne terminy:</span>
-          <span class="dates-list">10–13.01 · 17–20.01 · 24–27.01</span>
-        </div>
-      </article>
-
+          </details>
+        </article>
+      </div>
     </section>
 
-    <!-- Bottom Grid: Full Flight Schedule Matrix & Office Transfer Cheat Sheet -->
-    <section class="bottom-grid">
-
-      <!-- Flight Schedule Matrix -->
-      <div>
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Rozkład lotów bezpośrednich (Styczeń 2027)</h2>
-            <p class="section-subtitle">Zweryfikowane godziny operowania Ryanair (ceny one-way poza szczytem noworocznym)</p>
-          </div>
-        </div>
-        <div class="table-card">
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Trasa</th>
-                  <th>Dzień tygodnia</th>
-                  <th>Godziny (lokalne)</th>
-                  <th>Cena od</th>
-                  <th>Przydatność pod 9–17</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="mono"><strong>BZG → BHX</strong></td>
-                  <td>Niedziela</td>
-                  <td class="mono">10:25 → 11:50</td>
-                  <td class="mono">71 PLN</td>
-                  <td><span class="badge badge-green">Idealny na Pon 9:00</span></td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>BZG → BHX</strong></td>
-                  <td>Poniedziałek</td>
-                  <td class="mono">09:40 → 11:05</td>
-                  <td class="mono">67 PLN</td>
-                  <td>W biurze Ashby od ~12:00</td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>BZG → BHX</strong></td>
-                  <td>Piątek</td>
-                  <td class="mono">15:40 → 17:00</td>
-                  <td class="mono">102 PLN</td>
-                  <td>Wylot po pracy w piątek</td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>BHX → BZG</strong></td>
-                  <td>Niedziela</td>
-                  <td class="mono">06:45 → 10:00</td>
-                  <td class="mono">80 PLN</td>
-                  <td><span class="badge badge-green">Powrót w weekend rano</span></td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>BHX → BZG</strong></td>
-                  <td>Poniedziałek</td>
-                  <td class="mono">06:00 → 09:15</td>
-                  <td class="mono">80 PLN</td>
-                  <td>Powrót przed pracą w PL</td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>BHX → BZG</strong></td>
-                  <td>Środa (tylko 06.01)</td>
-                  <td class="mono">13:40 → 16:55</td>
-                  <td class="mono">92 PLN</td>
-                  <td><span class="badge badge-petrol">Po 2 dniach (Pon–Wt)</span></td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>BZG → STN</strong></td>
-                  <td>Czwartek</td>
-                  <td class="mono">14:40 → 15:50</td>
-                  <td class="mono">98 PLN</td>
-                  <td><span class="badge badge-green">Dolot na Piątek 9:00</span></td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>STN → BZG</strong></td>
-                  <td>Sobota</td>
-                  <td class="mono">19:25 → 22:30</td>
-                  <td class="mono">74 PLN</td>
-                  <td><span class="badge badge-green">Powrót w sobotę</span></td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>GDN → LBA</strong></td>
-                  <td>Piątek / Niedziela</td>
-                  <td class="mono">07:25 / 08:00</td>
-                  <td class="mono">117 PLN</td>
-                  <td><span class="badge badge-amber">York: na miejscu rano</span></td>
-                </tr>
-                <tr>
-                  <td class="mono"><strong>LBA → GDN</strong></td>
-                  <td>Niedziela / Pon / Śr</td>
-                  <td class="mono">09:50 / 14:05 / 14:25</td>
-                  <td class="mono">74 PLN</td>
-                  <td><span class="badge badge-amber">York: elastyczny powrót</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+    <!-- PANEL 2: YORK -->
+    <section class="panel" id="panel-york" role="tabpanel">
+      <div class="context-line">
+        <span>Biura <strong>Gateway 2 / Saxby House</strong> · 45 min autem z Leeds (LBA) · Dojazd BZG → GDN: 1h 40m (A1)</span>
+        <div class="legend">
+          <span><i class="legend-dot" style="background: var(--accent);"></i>Biuro 9–17</span>
+          <span><i class="legend-dot" style="border: 1px solid var(--border-strong); background: var(--surface);"></i>Lot</span>
         </div>
       </div>
 
-      <!-- Office Logistics Cheat Sheet -->
-      <div>
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Logistyka: Lotnisko → Biuro Siemens</h2>
-            <p class="section-subtitle">Realny czas transferu naziemnego w UK</p>
-          </div>
-        </div>
-        <div class="table-card">
-          <div class="office-box">
-            <div class="office-name">
-              <span>1. Siemens Mobility — Ashby-de-la-Zouch</span>
-              <span class="badge badge-petrol">Rekomendowane</span>
+      <div class="options-list">
+        <!-- York 1 -->
+        <article class="option-card recommended">
+          <div class="option-head">
+            <div>
+              <span class="rec-pill">Najlepszy dla York · 2 dni w biurze</span>
+              <h2 class="option-title">Niedziela → Środa (Gdańsk ↔ Leeds Bradford)</h2>
+              <p class="option-meta">Spokojny wylot w niedzielę rano, pełne 2 dni w biurze (Pon–Wt)</p>
             </div>
-            <div class="office-addr">Ashby Park, Ashby-de-la-Zouch, Leicestershire, LE65 1JD</div>
-            <ul class="transfer-list">
-              <li>
-                <span><strong>Birmingham (BHX)</strong> — auto / Uber (M42)</span>
-                <span class="mono">35–40 min (45 km)</span>
-              </li>
-              <li>
-                <span><strong>East Midlands (EMA)</strong> — auto / taxi</span>
-                <span class="mono">20 min (21 km)</span>
-              </li>
-              <li>
-                <span><strong>London Luton (LTN)</strong> — auto M1 / pociąg do East Midlands Pkwy</span>
-                <span class="mono">1h 35m (135 km)</span>
-              </li>
-              <li>
-                <span><strong>London Stansted (STN)</strong> — auto A14/M1</span>
-                <span class="mono">2h 05m (185 km)</span>
-              </li>
-            </ul>
+            <div class="option-price">
+              <span class="price-num">~198 PLN</span>
+              <span class="price-unit">w obie strony</span>
+            </div>
           </div>
 
-          <div class="office-box">
-            <div class="office-name">
-              <span>2. Siemens Mobility — York</span>
-              <span class="badge badge-amber">Północ (Yorkshire)</span>
+          <div class="journey">
+            <div>
+              <div class="step-label">Wylot · Niedziela</div>
+              <div class="step-main">GDN → LBA</div>
+              <div class="step-sub">08:00 – 09:25</div>
             </div>
-            <div class="office-addr">Gateway 2, Holgate Park Drive (YO26 4GB) / Saxby House, Piccadilly (YO1 9NX)</div>
-            <ul class="transfer-list">
-              <li>
-                <span><strong>Leeds Bradford (LBA)</strong> — auto / taxi (A64/A658)</span>
-                <span class="mono">45–50 min (48 km)</span>
-              </li>
-              <li>
-                <span><strong>Manchester (MAN)</strong> — bezpośredni pociąg TransPennine do stacji York</span>
-                <span class="mono">1h 42m (z terminala)</span>
-              </li>
-              <li>
-                <span><strong>Birmingham (BHX)</strong> — pociąg CrossCountry do York</span>
-                <span class="mono">2h 30m</span>
-              </li>
-            </ul>
+            <div>
+              <div class="step-label">W biurze</div>
+              <div class="step-main office-highlight">Pon + Wt 09:00–17:00</div>
+              <div class="step-sub">Siemens York (2 pełne dni)</div>
+            </div>
+            <div>
+              <div class="step-label">Powrót · Środa</div>
+              <div class="step-main">LBA → GDN</div>
+              <div class="step-sub">14:25 – 17:40</div>
+            </div>
           </div>
-        </div>
+
+          <div class="week-row">
+            <div class="week-strip">
+              <span class="day flight">Nd</span>
+              <span class="day office">Pn</span>
+              <span class="day office">Wt</span>
+              <span class="day flight">Śr</span>
+              <span class="day">Cz</span>
+              <span class="day">Pt</span>
+              <span class="day">So</span>
+            </div>
+            <span class="dates-inline">Terminy: 10–13.01 · 17–20.01 · 24–27.01</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>Szczegóły logistyczne</span>
+              <span>Rozwiń ▾</span>
+            </summary>
+            <div class="details-body">
+              Najprostsze połączenie do Yorku. Z lotniska Leeds Bradford (LBA) jedziesz 45 minut prosto do Yorku. W środę rano możesz jeszcze popracować z hotelu lub biura do ok. 11:30, a wieczorem wracasz do Bydgoszczy.
+            </div>
+          </details>
+        </article>
+
+        <!-- York 2 -->
+        <article class="option-card">
+          <div class="option-head">
+            <div>
+              <h2 class="option-title">Piątek rano → Niedziela (1 dzień w Yorku)</h2>
+              <p class="option-meta">Lądujesz o 08:50 UK, o 09:45 jesteś w biurze, wracasz w niedzielę</p>
+            </div>
+            <div class="option-price">
+              <span class="price-num">~233 PLN</span>
+              <span class="price-unit">w obie strony</span>
+            </div>
+          </div>
+
+          <div class="journey">
+            <div>
+              <div class="step-label">Wylot · Piątek</div>
+              <div class="step-main">GDN → LBA</div>
+              <div class="step-sub">07:25 – 08:50</div>
+            </div>
+            <div>
+              <div class="step-label">W biurze</div>
+              <div class="step-main office-highlight">Piątek 09:45–17:30</div>
+              <div class="step-sub">Siemens York (+ sobota w UK)</div>
+            </div>
+            <div>
+              <div class="step-label">Powrót · Niedziela</div>
+              <div class="step-main">LBA → GDN</div>
+              <div class="step-sub">09:50 – 13:05</div>
+            </div>
+          </div>
+
+          <div class="week-row">
+            <div class="week-strip">
+              <span class="day">Pn</span>
+              <span class="day">Wt</span>
+              <span class="day">Śr</span>
+              <span class="day">Cz</span>
+              <span class="day office">Pt</span>
+              <span class="day">So</span>
+              <span class="day flight">Nd</span>
+            </div>
+            <span class="dates-inline">Terminy: 08–10.01 · 15–17.01 · 22–24.01 · 29–31.01</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>Szczegóły logistyczne</span>
+              <span>Rozwiń ▾</span>
+            </summary>
+            <div class="details-body">
+              Wymaga wczesnego wyjazdu z Bydgoszczy w piątek (~04:30), ale zamyka cały wyjazd w jednym dniu roboczym i 2 nocach. W niedzielę po południu (ok. 15:00) jesteś z powrotem w Bydgoszczy.
+            </div>
+          </details>
+        </article>
+
+        <!-- York 3: Combo -->
+        <article class="option-card">
+          <div class="option-head">
+            <div>
+              <h2 class="option-title">Combo: Poniedziałek Ashby + Wtorek York</h2>
+              <p class="option-meta">Oba biura za jednym wyjazdem — wylot z BZG, powrót do GDN</p>
+            </div>
+            <div class="option-price">
+              <span class="price-num">~158 PLN</span>
+              <span class="price-unit">suma lotów</span>
+            </div>
+          </div>
+
+          <div class="journey">
+            <div>
+              <div class="step-label">Wylot · Niedziela</div>
+              <div class="step-main">BZG → BHX</div>
+              <div class="step-sub">10:25 – 11:50</div>
+            </div>
+            <div>
+              <div class="step-label">W biurach</div>
+              <div class="step-main office-highlight">Pn Ashby · Wt York</div>
+              <div class="step-sub">Pociąg wieczorem (~1h 50m)</div>
+            </div>
+            <div>
+              <div class="step-label">Powrót · Środa</div>
+              <div class="step-main">LBA → GDN</div>
+              <div class="step-sub">14:25 – 17:40</div>
+            </div>
+          </div>
+
+          <div class="week-row">
+            <div class="week-strip">
+              <span class="day flight">Nd</span>
+              <span class="day office">Pn</span>
+              <span class="day office">Wt</span>
+              <span class="day flight">Śr</span>
+              <span class="day">Cz</span>
+              <span class="day">Pt</span>
+              <span class="day">So</span>
+            </div>
+            <span class="dates-inline">Terminy: 10–13.01 · 17–20.01 · 24–27.01</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>Szczegóły logistyczne</span>
+              <span>Rozwiń ▾</span>
+            </summary>
+            <div class="details-body">
+              Wygodny wariant, jeśli musisz odwiedzić oba biura. Ponieważ wracasz do Gdańska (a wylatywałeś z Bydgoszczy), lepiej dojechać na/z lotniska pociągiem PKP zamiast zostawiać auto na parkingu.
+            </div>
+          </details>
+        </article>
       </div>
-
     </section>
 
-  </main>
+    <!-- PANEL 3: SCHEDULE & TRANSFERS -->
+    <section class="panel" id="panel-schedule" role="tabpanel">
+      <div class="ref-block">
+        <div class="ref-header">
+          <div class="ref-title">Rozkład lotów bezpośrednich Ryanair (Styczeń 2027)</div>
+          <div class="ref-sub">Godziny lokalne · Ceny one-way poza szczytem noworocznym (1–6 stycznia)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trasa</th>
+                <th>Dzień</th>
+                <th>Godziny</th>
+                <th>Od</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>BZG → BHX</strong></td><td>Niedziela</td><td class="mono">10:25 → 11:50</td><td class="mono">71 PLN</td></tr>
+              <tr><td class="mono"><strong>BZG → BHX</strong></td><td>Poniedziałek</td><td class="mono">09:40 → 11:05</td><td class="mono">67 PLN</td></tr>
+              <tr><td class="mono"><strong>BZG → BHX</strong></td><td>Piątek</td><td class="mono">15:40 → 17:00</td><td class="mono">102 PLN</td></tr>
+              <tr><td class="mono"><strong>BHX → BZG</strong></td><td>Niedziela</td><td class="mono">06:45 → 10:00</td><td class="mono">80 PLN</td></tr>
+              <tr><td class="mono"><strong>BHX → BZG</strong></td><td>Poniedziałek</td><td class="mono">06:00 → 09:15</td><td class="mono">80 PLN</td></tr>
+              <tr><td class="mono"><strong>BHX → BZG</strong></td><td>Środa (tylko 06.01)</td><td class="mono">13:40 → 16:55</td><td class="mono">92 PLN</td></tr>
+              <tr><td class="mono"><strong>BZG → STN</strong></td><td>Czwartek</td><td class="mono">14:40 → 15:50</td><td class="mono">98 PLN</td></tr>
+              <tr><td class="mono"><strong>STN → BZG</strong></td><td>Sobota</td><td class="mono">19:25 → 22:30</td><td class="mono">74 PLN</td></tr>
+              <tr><td class="mono"><strong>GDN → LBA</strong></td><td>Piątek / Niedziela</td><td class="mono">07:25 / 08:00</td><td class="mono">117 PLN</td></tr>
+              <tr><td class="mono"><strong>LBA → GDN</strong></td><td>Niedziela / Środa</td><td class="mono">09:50 / 14:25</td><td class="mono">74 PLN</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="transfers-grid">
+        <div class="transfer-card">
+          <h3>Siemens Ashby-de-la-Zouch</h3>
+          <div class="transfer-addr">Ashby Park, LE65 1JD</div>
+          <div class="transfer-row"><span>Birmingham (BHX) · auto M42</span><span class="mono">35–40 min</span></div>
+          <div class="transfer-row"><span>East Midlands (EMA) · auto</span><span class="mono">20 min</span></div>
+          <div class="transfer-row"><span>London Luton (LTN) · auto M1</span><span class="mono">1h 35m</span></div>
+          <div class="transfer-row"><span>London Stansted (STN) · auto</span><span class="mono">2h 05m</span></div>
+        </div>
+
+        <div class="transfer-card">
+          <h3>Siemens York</h3>
+          <div class="transfer-addr">Gateway 2 (YO26 4GB) · Saxby House (YO1 9NX)</div>
+          <div class="transfer-row"><span>Leeds Bradford (LBA) · auto</span><span class="mono">45–50 min</span></div>
+          <div class="transfer-row"><span>Manchester (MAN) · pociąg</span><span class="mono">1h 42m</span></div>
+          <div class="transfer-row"><span>Birmingham (BHX) · pociąg</span><span class="mono">2h 30m</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script>
     (function() {
-      // Theme switching
-      const htmlEl = document.documentElement;
-      const themeBtn = document.getElementById('themeBtn');
-      const themeLabel = document.getElementById('themeLabel');
-      const savedTheme = localStorage.getItem('siemens_commute_theme') || 'light';
+      // Theme toggle
+      const html = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      const label = document.getElementById('themeLabel');
+      const saved = localStorage.getItem('siemens_uk_theme') || 'light';
 
-      function applyTheme(t) {
-        htmlEl.setAttribute('data-theme', t);
-        themeLabel.textContent = t === 'dark' ? 'Tryb jasny' : 'Tryb ciemny';
-        localStorage.setItem('siemens_commute_theme', t);
+      function setTheme(mode) {
+        html.setAttribute('data-theme', mode);
+        label.textContent = mode === 'dark' ? 'Jasny' : 'Ciemny';
+        localStorage.setItem('siemens_uk_theme', mode);
       }
-      applyTheme(savedTheme);
-
-      themeBtn.addEventListener('click', () => {
-        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
+      setTheme(saved);
+      btn.addEventListener('click', () => {
+        setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
 
-      // Filtering logic
-      let activeOffice = 'all';
-      let activeOrigin = 'all';
+      // Tabs
+      const tabs = document.querySelectorAll('.tab');
+      const panels = document.querySelectorAll('.panel');
 
-      const officeChips = document.querySelectorAll('[data-filter-office]');
-      const originChips = document.querySelectorAll('[data-filter-origin]');
-      const cards = document.querySelectorAll('.scenario-card');
-
-      function updateFilter() {
-        cards.forEach(card => {
-          const cOffice = card.getAttribute('data-office');
-          const cOrigin = card.getAttribute('data-origin');
-          const matchOffice = (activeOffice === 'all') || (cOffice === activeOffice);
-          const matchOrigin = (activeOrigin === 'all') || (cOrigin === activeOrigin);
-
-          if (matchOffice && matchOrigin) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      }
-
-      officeChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          officeChips.forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          activeOffice = chip.getAttribute('data-filter-office');
-          updateFilter();
-        });
-      });
-
-      originChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          originChips.forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          activeOrigin = chip.getAttribute('data-filter-origin');
-          updateFilter();
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active);
+          });
+          panels.forEach(p => {
+            p.classList.toggle('active', p.id === 'panel-' + target);
+          });
         });
       });
     })();
